@@ -4,10 +4,30 @@ session_start();
 date_default_timezone_set("America/Sao_Paulo");
 
 $aulas = [
-    "Pilates" => ["professor" => "Ana Souza", "preco" => 35],
-    "Funcional" => ["professor" => "Rafael Lima", "preco" => 30],
-    "Spinning" => ["professor" => "Camila Santos", "preco" => 30],
-    "Alongamento" => ["professor" => "Lucas Ferreira", "preco" => 25]
+    "Pilates" => [
+        "professor" => "Ana Souza",
+        "descricao" => "Exercícios de postura, equilíbrio, mobilidade e fortalecimento.",
+        "dias" => "Segunda e quinta",
+        "preco" => 35
+    ],
+    "Funcional" => [
+        "professor" => "Rafael Lima",
+        "descricao" => "Treinamento para desenvolver força, coordenação e resistência.",
+        "dias" => "Segunda e quarta",
+        "preco" => 30
+    ],
+    "Spinning" => [
+        "professor" => "Camila Santos",
+        "descricao" => "Exercícios em bicicletas com música e intensidade variada.",
+        "dias" => "Terça e sexta",
+        "preco" => 30
+    ],
+    "Alongamento" => [
+        "professor" => "Lucas Ferreira",
+        "descricao" => "Exercícios de alongamento, mobilidade e relaxamento.",
+        "dias" => "Todos os dias",
+        "preco" => 25
+    ]
 ];
 
 $nomeAula = $_GET["aula"] ?? "";
@@ -39,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!$dataHora || $dataHora <= new DateTime()) {
         $erro = "Escolha uma data e horário futuros.";
 
-    } elseif (!in_array($horario, $horarios)) {
+    } elseif (!in_array($horario, $horarios, true)) {
         $erro = "Escolha um horário válido.";
 
     } elseif ($participantes < 1 || $participantes > 5) {
@@ -50,6 +70,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION["inscricao_aula"] = [
             "aula" => $nomeAula,
             "professor" => $aula["professor"],
+            "descricao" => $aula["descricao"],
+            "dias" => $aula["dias"],
             "data" => $dataHora->format("d/m/Y"),
             "horario" => $horario,
             "participantes" => $participantes,
@@ -85,8 +107,25 @@ $hoje = date("Y-m-d");
 
     <div class="resumo">
         <h2><?= htmlspecialchars($nomeAula) ?></h2>
-        <p>Professor: <?= htmlspecialchars($aula["professor"]) ?></p>
-        <p>Valor por participante: R$ <?= number_format($aula["preco"], 2, ",", ".") ?></p>
+
+        <p>
+            <strong>Professor:</strong>
+            <?= htmlspecialchars($aula["professor"]) ?>
+        </p>
+
+        <p>
+            <?= htmlspecialchars($aula["descricao"]) ?>
+        </p>
+
+        <p>
+            <strong>Dias:</strong>
+            <?= htmlspecialchars($aula["dias"]) ?>
+        </p>
+
+        <p>
+            <strong>Valor por participante:</strong>
+            R$ <?= number_format($aula["preco"], 2, ",", ".") ?>
+        </p>
     </div>
 
     <?php if ($erro): ?>
@@ -99,6 +138,7 @@ $hoje = date("Y-m-d");
         <input type="date" name="data" min="<?= $hoje ?>" required>
 
         <label>Escolha o horário:</label>
+
         <select name="horario" required>
             <option value="">Selecione</option>
             <option value="07:00">07:00</option>
@@ -113,8 +153,13 @@ $hoje = date("Y-m-d");
         </select>
 
         <label>Quantidade de participantes:</label>
-        <input type="number" name="participantes"
-            min="1" max="5" value="1" required>
+
+        <input type="number"
+               name="participantes"
+               min="1"
+               max="5"
+               value="1"
+               required>
 
         <button type="submit">Continuar para pagamento</button>
 

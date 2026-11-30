@@ -562,3 +562,406 @@ footer p {
     background: #25347f;
 }
 
+
+/* =================================
+   AULAS SPORTPLEX
+   ESTILO DOS EVENTOS
+================================= */
+
+.lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+/* CARDS HORIZONTAIS */
+
+.lista .card-aula {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 145px;
+    padding: 22px 30px;
+    background: #ffffff;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(30, 50, 100, 0.06);
+    text-align: left;
+    transition: 0.2s;
+}
+
+.lista .card-aula:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(48, 63, 152, 0.10);
+}
+
+/* ÍCONE À ESQUERDA */
+
+.lista .icone-aula {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef1ff;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+/* INFORMAÇÕES NO MEIO */
+
+.lista .card-aula .info {
+    flex: 1;
+    text-align: left;
+}
+
+.lista .card-aula .info h3 {
+    color: #303f98;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.lista .card-aula .info p {
+    color: #253653;
+    font-size: 15px;
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+.lista .card-aula .info small {
+    display: inline-block;
+    color: #71809b;
+    background: transparent;
+    padding: 0;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* BOTÃO À DIREITA */
+
+.lista .card-aula .botao {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 14px 25px;
+    background: #303f98;
+    color: #ffffff;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.lista .card-aula .botao:hover {
+    background: #25347f;
+}
+
+/* DETALHES DA AULA */
+
+.detalhes-aula {
+    max-width: 760px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(30, 50, 100, 0.06);
+}
+
+.detalhes-aula h2 {
+    color: #303f98;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.detalhes-aula h3 {
+    color: #253653;
+    font-size: 17px;
+}
+
+.detalhes-aula p {
+    color: #465675;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* INSCRIÇÃO E PAGAMENTO */
+
+.formulario-aula {
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(30, 50, 100, 0.06);
+}
+
+.formulario-aula h2 {
+    color: #303f98;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.formulario-aula label {
+    display: block;
+    color: #253653;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 14px 0 7px;
+}
+
+.formulario-aula select {
+    width: 100%;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #dce2ef;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.formulario-aula form p {
+    padding: 13px;
+    background: #f1f3fc;
+    color: #303f98;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+/* BOTÕES DE PAGAMENTO */
+
+.botao-aula {
+    display: inline-block;
+    padding: 13px 24px;
+    margin-top: 12px;
+    background: #303f98;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao-aula:hover {
+    background: #25347f;
+}
+
+/* CELULAR */
+
+@media (max-width: 850px) {
+    .lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .lista .card-aula {
+        flex-wrap: wrap;
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .lista .card-aula .botao {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+
+/* INDICAÇÃO DE VAGAS DISPONÍVEIS */
+
+.lista .card-aula .info small {
+    display: inline-block;
+    background: #e5f6e9;
+    color: #238443;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 7px;
+}
+
+
+/* =================================
+   DETALHES E INSCRIÇÃO DAS AULAS
+================================= */
+
+.detalhes-aula,
+.formulario-aula {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 24px 28px;
+    background: #ffffff;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(30, 50, 100, 0.07);
+}
+
+/* TÍTULOS */
+
+.detalhes-aula h2,
+.formulario-aula h2 {
+    color: #303f98;
+    font-size: 23px;
+    margin: 0 0 15px;
+}
+
+/* INFORMAÇÕES DA AULA */
+
+.detalhes-aula h3 {
+    color: #303f98;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.detalhes-aula p {
+    color: #465675;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 7px 0;
+}
+
+/* CAMPOS DE INSCRIÇÃO */
+
+.formulario-aula label {
+    display: block;
+    color: #303f98;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 13px 0 7px;
+}
+
+.formulario-aula select {
+    width: 100%;
+    padding: 11px 13px;
+    background: #f8f9fd;
+    border: 1px solid #dce2ef;
+    border-radius: 9px;
+    color: #35415b;
+    font-size: 14px;
+    outline: none;
+}
+
+.formulario-aula select:focus {
+    border-color: #303f98;
+}
+
+/* VALOR TOTAL */
+
+.formulario-aula form p {
+    background: #f0f2fc;
+    color: #303f98;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+/* BOTÕES */
+
+.formulario-aula .botao-aula,
+.formulario-aula button,
+.detalhes-aula .botao-aula {
+    display: inline-block;
+    padding: 11px 22px;
+    margin: 8px 8px 0 0;
+    background: #303f98;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.formulario-aula .botao-aula:hover,
+.formulario-aula button:hover,
+.detalhes-aula .botao-aula:hover {
+    background: #25347f;
+}
+
+/* MENSAGEM */
+
+.mensagem-aula {
+    padding: 12px;
+    margin: 12px 0;
+    background: #e5f6e9;
+    color: #238443;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .detalhes-aula,
+    .formulario-aula {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .formulario-aula .botao-aula,
+    .formulario-aula button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        margin-right: 0;
+    }
+}
+
+
+/* AUMENTAR LETRAS DO PAGAMENTO */
+
+.formulario-aula h2 {
+    font-size: 26px;
+}
+
+.formulario-aula label {
+    font-size: 16px;
+}
+
+.formulario-aula select {
+    font-size: 16px;
+    padding: 13px;
+}
+
+.formulario-aula form p {
+    font-size: 17px;
+    padding: 14px 16px;
+}
+
+.formulario-aula .botao-aula,
+.formulario-aula button {
+    font-size: 16px;
+    padding: 13px 24px;
+}
+
+.formulario-aula .mensagem-aula {
+    font-size: 15px;
+}
+
+
+/* AUMENTAR DESCRIÇÃO DO PROFESSOR */
+
+.detalhes-aula h2 {
+    font-size: 27px;
+}
+
+.detalhes-aula h3 {
+    font-size: 19px;
+}
+
+.detalhes-aula p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+

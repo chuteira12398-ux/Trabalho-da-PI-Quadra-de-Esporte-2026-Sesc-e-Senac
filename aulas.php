@@ -87,11 +87,7 @@ $aulas = [
                         R$ <?= number_format($aula["preco"], 2, ",", ".") ?> por aula
                     </p>
 
-                    <a
-                        href="inscricao_aula.php?aula=<?= urlencode($aula["nome"]) ?>"
-                        class="botao">
-                        Participar
-                    </a>
+                    <a href="inscricao_aula.php?aula=<?= urlencode($aula['nome']) ?>" class="botao">Participar </a>
 
                 </div>
             </article>

@@ -10,13 +10,17 @@ if (!isset($_SESSION["inscricao_aula"])) {
 $inscricao = $_SESSION["inscricao_aula"];
 $mensagem = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $forma = $_POST["forma_pagamento"] ?? "";
 
-    $formasPermitidas = ["PIX", "Cartão de crédito", "Cartão de débito"];
+    $formasPermitidas = [
+        "PIX",
+        "Cartão de crédito",
+        "Cartão de débito"
+    ];
 
-    if (!in_array($forma, $formasPermitidas)) {
+    if (!in_array($forma, $formasPermitidas, true)) {
         $mensagem = "Selecione uma forma de pagamento.";
 
     } else {
@@ -34,10 +38,14 @@ $confirmado = isset($_GET["confirmado"]);
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Pagamento da aula - SportPlex</title>
+
     <link rel="stylesheet" href="aulas.css">
+
 </head>
 <body>
 
@@ -53,15 +61,48 @@ $confirmado = isset($_GET["confirmado"]);
         <h1>Inscrição confirmada!</h1>
 
         <div class="resumo">
+
             <h2><?= htmlspecialchars($inscricao["aula"]) ?></h2>
-            <p>Professor: <?= htmlspecialchars($inscricao["professor"]) ?></p>
-            <p>Data: <?= htmlspecialchars($inscricao["data"]) ?></p>
-            <p>Horário: <?= htmlspecialchars($inscricao["horario"]) ?></p>
-            <p>Participantes: <?= $inscricao["participantes"] ?></p>
-            <p>Pagamento: <?= htmlspecialchars($_SESSION["pagamento_aula"] ?? "") ?></p>
+
+            <p>
+                <strong>Professor:</strong>
+                <?= htmlspecialchars($inscricao["professor"]) ?>
+            </p>
+
+            <p>
+                <strong>Descrição:</strong>
+                <?= htmlspecialchars($inscricao["descricao"]) ?>
+            </p>
+
+            <p>
+                <strong>Dias:</strong>
+                <?= htmlspecialchars($inscricao["dias"]) ?>
+            </p>
+
+            <p>
+                <strong>Data:</strong>
+                <?= htmlspecialchars($inscricao["data"]) ?>
+            </p>
+
+            <p>
+                <strong>Horário:</strong>
+                <?= htmlspecialchars($inscricao["horario"]) ?>
+            </p>
+
+            <p>
+                <strong>Participantes:</strong>
+                <?= (int)$inscricao["participantes"] ?>
+            </p>
+
+            <p>
+                <strong>Pagamento:</strong>
+                <?= htmlspecialchars($_SESSION["pagamento_aula"] ?? "") ?>
+            </p>
+
             <p class="preco">
                 Total: R$ <?= number_format($inscricao["valor"], 2, ",", ".") ?>
             </p>
+
         </div>
 
         <p class="sucesso">
@@ -69,7 +110,13 @@ $confirmado = isset($_GET["confirmado"]);
             Este é um pagamento demonstrativo do projeto.
         </p>
 
-        <a href="aulas.php" class="botao">Voltar para aulas</a>
+        <a href="aulas.php" class="botao">
+            Voltar para aulas
+        </a>
+
+        <a href="paginainicial.php" class="botao">
+            Voltar para página inicial
+        </a>
 
     <?php else: ?>
 
@@ -77,13 +124,42 @@ $confirmado = isset($_GET["confirmado"]);
 
         <div class="resumo">
 
-            <h2>Resumo do pedido</h2>
+            <h2>Resumo da inscrição</h2>
 
-            <p>Aula: <?= htmlspecialchars($inscricao["aula"]) ?></p>
-            <p>Professor: <?= htmlspecialchars($inscricao["professor"]) ?></p>
-            <p>Data: <?= htmlspecialchars($inscricao["data"]) ?></p>
-            <p>Horário: <?= htmlspecialchars($inscricao["horario"]) ?></p>
-            <p>Participantes: <?= $inscricao["participantes"] ?></p>
+            <p>
+                <strong>Aula:</strong>
+                <?= htmlspecialchars($inscricao["aula"]) ?>
+            </p>
+
+            <p>
+                <strong>Professor:</strong>
+                <?= htmlspecialchars($inscricao["professor"]) ?>
+            </p>
+
+            <p>
+                <strong>Descrição:</strong>
+                <?= htmlspecialchars($inscricao["descricao"]) ?>
+            </p>
+
+            <p>
+                <strong>Dias:</strong>
+                <?= htmlspecialchars($inscricao["dias"]) ?>
+            </p>
+
+            <p>
+                <strong>Data:</strong>
+                <?= htmlspecialchars($inscricao["data"]) ?>
+            </p>
+
+            <p>
+                <strong>Horário:</strong>
+                <?= htmlspecialchars($inscricao["horario"]) ?>
+            </p>
+
+            <p>
+                <strong>Participantes:</strong>
+                <?= (int)$inscricao["participantes"] ?>
+            </p>
 
             <p class="preco">
                 Total: R$ <?= number_format($inscricao["valor"], 2, ",", ".") ?>
@@ -91,7 +167,7 @@ $confirmado = isset($_GET["confirmado"]);
 
         </div>
 
-        <?php if ($mensagem != ""): ?>
+        <?php if ($mensagem): ?>
             <p class="erro"><?= htmlspecialchars($mensagem) ?></p>
         <?php endif; ?>
 
@@ -114,7 +190,9 @@ $confirmado = isset($_GET["confirmado"]);
                 Cartão de débito
             </label>
 
-            <button type="submit">Confirmar inscrição</button>
+            <button type="submit">
+                Confirmar inscrição
+            </button>
 
         </form>
 
@@ -122,6 +200,10 @@ $confirmado = isset($_GET["confirmado"]);
             Pagamento fictício para demonstração escolar.
             Nenhum dado bancário é solicitado ou armazenado.
         </p>
+
+        <a href="aulas.php" class="botao">
+            Voltar para escolher outra aula
+        </a>
 
     <?php endif; ?>
 

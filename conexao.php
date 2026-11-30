@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -6,17 +7,16 @@ $banco = "sportplex";
 $usuario = "root";
 $senha = "root";
 
-try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$banco;charset=utf8mb4",
-        $usuario,
-        $senha
-    );
+$conexao = mysqli_connect(
+    $host,
+    $usuario,
+    $senha,
+    $banco
+);
 
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
-} catch (PDOException $e) {
+if (!$conexao) {
     die("Erro na conexão com o banco de dados.");
 }
+
+mysqli_set_charset($conexao, "utf8mb4");
 ?>
