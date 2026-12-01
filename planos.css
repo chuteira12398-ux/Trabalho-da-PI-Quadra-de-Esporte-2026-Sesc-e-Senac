@@ -24,8 +24,10 @@ body {
     align-items: center;
 }
 
-.cabecalho-planos h1 {
-    font-size: 26px;
+.cabecalho-planos a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 /* CONTEÚDO */

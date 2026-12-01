@@ -24,16 +24,8 @@ body {
     gap: 25px;
 }
 
-.logo {
-    color: white;
-    text-decoration: none;
-    font-size: 28px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.logo span {
-    font-size: 22px;
+.logo-marca {
+    flex-shrink: 0;
 }
 
 .topo nav {
@@ -281,8 +273,17 @@ body {
 }
 
 .icone-aula,
-.icone-evento {
-    font-size: 38px;
+.icone-evento,
+.produto-icone {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: 16px;
+    background: #eef1fb;
+    color: #303f98;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .info {
@@ -339,8 +340,7 @@ body {
 }
 
 .produto-icone {
-    font-size: 55px;
-    margin-bottom: 15px;
+    margin: 0 auto 15px;
 }
 
 .card-produto h3 {

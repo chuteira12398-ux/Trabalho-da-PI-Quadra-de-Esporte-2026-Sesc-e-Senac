@@ -24,7 +24,7 @@ body {
     font-size: 25px;
 }
 
-.topo-ocupacoes a {
+.topo-ocupacoes a.voltar-ocupacao {
     color: white;
     text-decoration: none;
     background: #063e79;
@@ -33,7 +33,7 @@ body {
     transition: 0.3s;
 }
 
-.topo-ocupacoes a:hover {
+.topo-ocupacoes a.voltar-ocupacao:hover {
     background: #032d57;
 }
 

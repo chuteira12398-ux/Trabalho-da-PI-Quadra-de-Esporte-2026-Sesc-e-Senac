@@ -62,12 +62,19 @@ h1 {
     box-shadow: 0 5px 20px rgba(0,0,0,0.06);
 }
 
+.aula-destaque {
+    width: 120px;
+    min-width: 120px;
+    height: 120px;
+    border-radius: 18px;
+}
+
 .foto-professor {
     width: 170px;
     min-width: 170px;
     height: 190px;
     border-radius: 14px;
-    background-image: url("professores.png");
+    background-color: #eef1fb;
     background-size: 200% 200%;
     background-repeat: no-repeat;
 }

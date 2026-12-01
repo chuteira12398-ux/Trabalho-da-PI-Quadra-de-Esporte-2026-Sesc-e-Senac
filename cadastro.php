@@ -1,6 +1,13 @@
 <?php
+
 require_once "conexao.php";
 
+if (usuario_logado()) {
+    header("Location: index.php");
+    exit;
+}
+
+$voltar = url_interna($_GET["voltar"] ?? $_POST["voltar"] ?? "index.php");
 $erro = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -8,42 +15,76 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST["email"] ?? "");
     $senha = $_POST["senha"] ?? "";
 
-    if ($nome === "" || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($senha) < 8) {
+    if ($nome === "" || mb_strlen($nome) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($senha) < 8) {
         $erro = "Preencha os campos corretamente. A senha precisa ter pelo menos 8 caracteres.";
     } else {
-        $verificar = $pdo->prepare("SELECT id FROM usuarios WHERE email = ?");
-        $verificar->execute([$email]);
+        $existente = buscar_um(
+            $conexao,
+            "SELECT id FROM usuarios WHERE email = ?",
+            "s",
+            $email
+        );
 
-        if ($verificar->fetch()) {
+        if ($existente) {
             $erro = "Este e-mail já está cadastrado.";
         } else {
             $hash = password_hash($senha, PASSWORD_DEFAULT);
 
-            $sql = $pdo->prepare(
-                "INSERT INTO usuarios (nome, email, senha, tipo)
-                 VALUES (?, ?, ?, 'cliente')"
+            executar(
+                $conexao,
+                "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)",
+                "sss",
+                $nome,
+                $email,
+                $hash
             );
 
-            $sql->execute([$nome, $email, $hash]);
-
-            header("Location: login.php");
+            flash("ok", "Conta criada. Entre com o seu e-mail e senha.");
+            header("Location: login.php?voltar=" . urlencode($voltar));
             exit;
         }
     }
 }
+
 ?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta - SportPlex</title>
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="acesso.css">
+</head>
+<body class="pagina-acesso">
 
-<h1>Cadastro SportPlex</h1>
+<main class="cartao-acesso">
+    <img src="img/logo.png" alt="SportPlex" class="logo-acesso">
+    <h1>Criar conta</h1>
+    <p class="subtitulo">Cadastre-se para usar as quadras, as aulas, a loja e o espaço gourmet.</p>
 
-<?php if ($erro): ?>
-    <p><?= htmlspecialchars($erro) ?></p>
-<?php endif; ?>
+    <?php if ($erro): ?>
+        <p class="alerta erro"><?= h($erro) ?></p>
+    <?php endif; ?>
 
-<form method="POST">
-    <input type="text" name="nome" placeholder="Nome completo" required>
-    <input type="email" name="email" placeholder="E-mail" required>
-    <input type="password" name="senha" placeholder="Senha (mínimo 8 caracteres)" required>
-    <button type="submit">Cadastrar</button>
-</form>
+    <form method="POST">
+        <input type="hidden" name="voltar" value="<?= h($voltar) ?>">
 
-<a href="login.php">Já tenho uma conta</a>
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" maxlength="100" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" minlength="8" required>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <a class="link-acesso" href="login.php?voltar=<?= urlencode($voltar) ?>">Já tenho uma conta</a>
+    <a class="link-acesso" href="index.php">Voltar ao início</a>
+</main>
+
+</body>
+</html>
