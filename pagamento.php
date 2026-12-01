@@ -1,34 +1,47 @@
 
 <?php
-require_once "conexao.php";
 
-$nome = $_GET["nome"] ?? $_POST["nome"] ?? "";
-$mensagem = "";
-$forma = "";
-$preco = 0;
+$planos = [
+    "Basico" => [
+        "nome" => "Plano Básico",
+        "preco" => 29.99
+    ],
+    "Padrao" => [
+        "nome" => "Plano Padrão",
+        "preco" => 49.99
+    ],
+    "Premium" => [
+        "nome" => "Plano Premium",
+        "preco" => 79.99
+    ]
+];
 
-// Buscar o plano no banco pelo nome
-$sql = "SELECT nome, preco FROM planos WHERE nome = ?";
-$stmt = mysqli_prepare($conexao, $sql);
+// Recebe o plano escolhido
+$codigo = $_GET["plano"] ?? $_POST["plano"] ?? "";
+$nomeRecebido = $_GET["nome"] ?? $_POST["nome"] ?? "";
 
-if (!$stmt) {
-    die("Erro ao consultar o plano.");
+// Aceita tanto o código quanto o nome do plano
+$plano = $planos[$codigo] ?? null;
+
+if (!$plano) {
+    foreach ($planos as $item) {
+        if ($item["nome"] === $nomeRecebido) {
+            $plano = $item;
+            break;
+        }
+    }
 }
-
-mysqli_stmt_bind_param($stmt, "s", $nome);
-mysqli_stmt_execute($stmt);
-
-$resultado = mysqli_stmt_get_result($stmt);
-$plano = mysqli_fetch_assoc($resultado);
-
-mysqli_stmt_close($stmt);
 
 if (!$plano) {
     die("Plano não encontrado. Volte e escolha um plano válido.");
 }
 
 $nome = $plano["nome"];
-$preco = (float)$plano["preco"];
+$preco = $plano["preco"];
+
+$mensagem = "";
+$forma = "";
+$sucesso = false;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -44,8 +57,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $mensagem = "Selecione uma forma de pagamento válida.";
     } else {
         $mensagem = "Pagamento simulado com sucesso!";
+        $sucesso = true;
     }
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -70,13 +85,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <h2>Resumo do pedido</h2>
 
-        <p>Plano: <?= htmlspecialchars($nome) ?></p>
+        <p>
+            Plano: <?= htmlspecialchars($nome) ?>
+        </p>
 
         <p>
             Preço: R$ <?= number_format($preco, 2, ",", ".") ?>
         </p>
 
     </div>
+
+    <?php if (!$sucesso): ?>
 
     <form method="POST" action="pagamento.php">
 
@@ -109,40 +128,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             Cartão de débito
         </label>
 
-        <div id="pix" class="detalhes"
-             style="display: <?= $forma == "PIX" ? "block" : "none" ?>;">
-
+        <div id="pix" class="detalhes" style="display:none;">
             <h3>Pagamento por PIX</h3>
-
             <p>QR Code ilustrativo para demonstração escolar.</p>
 
             <div class="qrcode">
                 PIX<br>SPORTPLEX
             </div>
-
         </div>
 
-        <div id="credito" class="detalhes"
-             style="display: <?= $forma == "Cartão de crédito" ? "block" : "none" ?>;">
-
+        <div id="credito" class="detalhes" style="display:none;">
             <h3>Cartão de crédito</h3>
-
-            <p>Simulação de pagamento escolar. Não informe dados reais.</p>
-
+            <p>Pagamento demonstrativo, sem cobrança real.</p>
         </div>
 
-        <div id="debito" class="detalhes"
-             style="display: <?= $forma == "Cartão de débito" ? "block" : "none" ?>;">
-
+        <div id="debito" class="detalhes" style="display:none;">
             <h3>Cartão de débito</h3>
-
-            <p>Simulação de pagamento escolar. Não informe dados reais.</p>
-
+            <p>Pagamento demonstrativo, sem cobrança real.</p>
         </div>
 
         <button type="submit">Confirmar pagamento</button>
 
     </form>
+
+    <?php endif; ?>
 
     <?php if ($mensagem != ""): ?>
 
@@ -152,7 +161,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <?php endif; ?>
 
-    <a href="planos.php">Voltar para os planos</a>
+    <?php if ($sucesso): ?>
+
+        <p>Plano escolhido: <?= htmlspecialchars($nome) ?></p>
+        <p>Forma de pagamento: <?= htmlspecialchars($forma) ?></p>
+
+    <?php endif; ?>
+
+    <a href="planos.php" class="btn-voltar">Voltar para os planos</a>
 
 </div>
 

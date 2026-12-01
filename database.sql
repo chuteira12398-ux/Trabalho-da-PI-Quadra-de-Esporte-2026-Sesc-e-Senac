@@ -38,3 +38,4 @@ INSERT INTO quadras (nome, modalidade, preco) VALUES
 ('Quadra 1', 'Futsal', 100.00),
 ('Quadra 2', 'Vôlei', 80.00),
 ('Quadra 3', 'Basquete', 90.00);
+

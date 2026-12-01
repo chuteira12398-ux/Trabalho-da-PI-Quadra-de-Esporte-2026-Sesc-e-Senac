@@ -965,3 +965,19 @@ footer p {
     line-height: 1.7;
 }
 
+.btn-voltar {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: #303f98;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-voltar:hover {
+    transform: translateY(-5px);
+    background-color: #25317a;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}

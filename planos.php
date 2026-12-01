@@ -1,41 +1,53 @@
 
 <?php
-require_once "conexao.php";
 
-$erro = "";
-
-$sql = "SELECT * FROM planos ORDER BY id ASC";
-$resultado = mysqli_query($conexao, $sql);
-
-if (!$resultado) {
-    $erro = "Não foi possível carregar os planos.";
-}
-
-$beneficiosPlanos = [
-    "Plano Básico" => [
-        "Acesso à musculação",
-        "Equipamentos básicos",
-        "Suporte ao cliente"
+$planos = [
+    [
+        "codigo" => "Basico",
+        "nome" => "Plano Básico",
+        "preco" => 29.99,
+        "descricao" => "Acesso aos recursos básicos.",
+        "beneficios" => [
+            "Acesso à musculação",
+            "Equipamentos básicos",
+            "Suporte ao cliente"
+        ]
     ],
-    "Plano Padrão" => [
-        "Acesso à musculação, natação e aulas em grupo",
-        "Participação em aulas",
-        "Suporte ao cliente"
+    [
+        "codigo" => "Padrao",
+        "nome" => "Plano Padrão",
+        "preco" => 49.99,
+        "descricao" => "Acesso à academia e aulas selecionadas.",
+        "beneficios" => [
+            "Acesso à musculação, natação e aulas em grupo",
+            "Participação em aulas",
+            "Suporte ao cliente"
+        ]
     ],
-    "Plano Premium" => [
-        "Acesso completo",
-        "Todas as atividades",
-        "Benefícios exclusivos"
+    [
+        "codigo" => "Premium",
+        "nome" => "Plano Premium",
+        "preco" => 79.99,
+        "descricao" => "Acesso completo à SportPlex.",
+        "beneficios" => [
+            "Acesso completo",
+            "Todas as atividades",
+            "Benefícios exclusivos"
+        ]
     ]
 ];
+
 ?>
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Planos - SportPlex</title>
+
     <link rel="stylesheet" href="planos.css">
 </head>
 
@@ -54,68 +66,57 @@ $beneficiosPlanos = [
         Escolha o plano ideal para você!
     </p>
 
-    <?php if ($erro != ""): ?>
+    <div class="grade-planos">
 
-        <p><?= htmlspecialchars($erro) ?></p>
+        <?php foreach ($planos as $plano): ?>
 
-    <?php elseif (mysqli_num_rows($resultado) > 0): ?>
+            <div class="card-plano">
 
-        <div class="grade-planos">
+                <h2>
+                    <?= htmlspecialchars($plano["nome"]) ?>
+                </h2>
 
-            <?php while ($plano = mysqli_fetch_assoc($resultado)): ?>
+                <p class="preco-plano">
+                    R$ <?= number_format($plano["preco"], 2, ",", ".") ?>
+                </p>
 
-                <div class="card-plano">
+                <p>
+                    <?= htmlspecialchars($plano["descricao"]) ?>
+                </p>
 
-                    <h2>
-                        <?= htmlspecialchars($plano["nome"]) ?>
-                    </h2>
+                <ul>
 
-                    <p class="preco-plano">
-                        R$ <?= number_format((float)$plano["preco"], 2, ",", ".") ?>
-                    </p>
+                    <?php foreach ($plano["beneficios"] as $beneficio): ?>
 
-                    <p>
-                        <?= htmlspecialchars($plano["descricao"]) ?>
-                    </p>
+                        <li>
+                            <?= htmlspecialchars($beneficio) ?>
+                        </li>
 
-                    <ul>
-                        <?php
-                        $nomePlano = $plano["nome"];
+                    <?php endforeach; ?>
 
-                        if (isset($beneficiosPlanos[$nomePlano])):
-                            foreach ($beneficiosPlanos[$nomePlano] as $beneficio):
-                        ?>
-                            <li>
-                                <?= htmlspecialchars($beneficio) ?>
-                            </li>
-                        <?php
-                            endforeach;
-                        endif;
-                        ?>
-                    </ul>
+                </ul>
 
-                    <a
-                        href="pagamento.php?id=<?= (int)$plano["id"] ?>"
-                        class="btn-plano">
-                        Escolher plano
-                    </a>
+                <a
+                    href="pagamento.php?plano=<?= urlencode($plano["codigo"]) ?>"
+                    class="btn-plano">
 
-                </div>
+                    Escolher plano
 
-            <?php endwhile; ?>
+                </a>
 
-        </div>
+            </div>
 
-    <?php else: ?>
+        <?php endforeach; ?>
 
-        <p>Nenhum plano cadastrado.</p>
-
-    <?php endif; ?>
+    </div>
 
 </main>
 
 <footer class="rodape-planos">
-    <p>© 2026 SportPlex. Todos os direitos reservados.</p>
+    <p>
+        2026 SportPlex | Site feito pelo: Igor, Ronny, Matheus Miranda,
+        Gabriel Brey, Bernardo, Vitoria, Luis Henrique e Murilo Schimidt.
+    </p>
 </footer>
 
 </body>

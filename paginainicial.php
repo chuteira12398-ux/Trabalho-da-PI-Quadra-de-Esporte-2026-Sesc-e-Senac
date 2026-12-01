@@ -296,7 +296,7 @@ function h($valor) {
         </div>
 
         <div class="indicador">
-            <h2>Premium</h2>
+            <h2>Padrão</h2>
             <p>Plano</p>
             <a href="planos.php" class="btn-indicador">
                 Ver planos
