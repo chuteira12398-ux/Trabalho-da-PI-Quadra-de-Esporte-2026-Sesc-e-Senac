@@ -23,6 +23,13 @@ function h($valor) {
     return htmlspecialchars((string)$valor, ENT_QUOTES, "UTF-8");
 }
 
+function contar_caracteres_utf8($texto) {
+    $caracteres = [];
+    $quantidade = preg_match_all('/./us', (string)$texto, $caracteres);
+
+    return $quantidade === false ? false : $quantidade;
+}
+
 function moeda($valor) {
     return number_format((float)$valor, 2, ",", ".");
 }

@@ -14,8 +14,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nome = trim($_POST["nome"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $senha = $_POST["senha"] ?? "";
+    $tamanhoNome = contar_caracteres_utf8($nome);
 
-    if ($nome === "" || mb_strlen($nome) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($senha) < 8) {
+    if ($nome === "" || $tamanhoNome === false || $tamanhoNome > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($senha) < 8) {
         $erro = "Preencha os campos corretamente. A senha precisa ter pelo menos 8 caracteres.";
     } else {
         $existente = buscar_um(

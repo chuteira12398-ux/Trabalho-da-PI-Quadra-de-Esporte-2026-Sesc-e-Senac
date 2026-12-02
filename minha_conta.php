@@ -11,8 +11,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if ($acao === "salvar_nome") {
         $nome = trim($_POST["nome"] ?? "");
+        $tamanhoNome = contar_caracteres_utf8($nome);
 
-        if ($nome === "" || mb_strlen($nome) > 100) {
+        if ($nome === "" || $tamanhoNome === false || $tamanhoNome > 100) {
             flash("erro", "Informe um nome válido.");
         } else {
             executar(
