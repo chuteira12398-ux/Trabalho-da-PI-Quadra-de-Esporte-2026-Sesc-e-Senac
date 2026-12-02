@@ -1,5 +1,15 @@
 <?php
 
+function foto_item($arquivo, $alt) {
+    $arquivo = basename((string)$arquivo);
+
+    if (!preg_match('/^[a-z0-9_\-]+\.(jpg|jpeg|png|webp)$/i', $arquivo)) {
+        return "";
+    }
+
+    return '<img class="foto-item" src="' . h($arquivo) . '" alt="' . h($alt) . '" loading="lazy">';
+}
+
 function icone_svg($nome, $tamanho = 32) {
     $tamanho = max(16, (int)$tamanho);
 

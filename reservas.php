@@ -109,7 +109,7 @@ $voltarTexto = "Voltar para os eventos";
             <?php foreach ($quadras as $quadra): ?>
                 <label class="card-quadra">
                     <input type="radio" name="quadra_id" value="<?= (int)$quadra["id"] ?>" required>
-                    <span class="ui-icone"><?= icone_svg($quadra["icone"], 34) ?></span>
+                    <span class="ui-icone"><?= foto_item($quadra["icone"], $quadra["nome"]) ?></span>
                     <strong><?= h($quadra["nome"]) ?></strong>
                     <span class="preco-quadra">R$ <?= moeda($quadra["preco"]) ?> por hora</span>
                     <small><?= h($quadra["descricao"]) ?></small>

@@ -183,26 +183,26 @@ INSERT INTO usuarios (nome, email, senha) VALUES
 ('Aluno SportPlex', 'aluno@sportplex.com', '$2y$12$RrWeGqTw/4zvhipSGuf2aOd9BVOQhRJMfpB3lVM0doeJFi7l4qXjq');
 
 INSERT INTO quadras (nome, modalidade, preco, descricao, icone) VALUES
-('Quadra de Futsal', 'Futsal', 80.00, 'Bolas, chuteiras e coletes disponíveis', 'futsal'),
-('Quadra de Vôlei', 'Vôlei', 60.00, 'Bolas e rede disponíveis', 'volei'),
-('Quadra de Basquete', 'Basquete', 70.00, 'Bolas disponíveis', 'basquete'),
-('Campo Society', 'Society', 100.00, 'Bolas, chuteiras e coletes disponíveis', 'society');
+('Quadra de Futsal', 'Futsal', 80.00, 'Bolas, chuteiras e coletes disponíveis', 'bolafutebol.jpg'),
+('Quadra de Vôlei', 'Vôlei', 60.00, 'Bolas e rede disponíveis', 'bolavoley.jpg'),
+('Quadra de Basquete', 'Basquete', 70.00, 'Bolas disponíveis', 'bolabasquete.jpg'),
+('Campo Society', 'Society', 100.00, 'Bolas, chuteiras e coletes disponíveis', 'chuteira.jpg');
 
 INSERT INTO aulas (nome, professor, descricao, dias, horarios, preco, vagas, icone) VALUES
-('Pilates', 'Ana Souza', 'Exercícios de postura, equilíbrio, mobilidade e fortalecimento.', 'Segunda e quinta', '07:00,08:00', 35.00, 12, 'halter'),
-('Funcional', 'Rafael Lima', 'Treinamento para desenvolver força, coordenação e resistência.', 'Segunda e quarta', '18:00,19:00', 30.00, 10, 'funcional'),
-('Spinning', 'Camila Santos', 'Exercícios em bicicletas com música e intensidade variada.', 'Terça e sexta', '19:00,20:00', 30.00, 8, 'bike'),
-('Alongamento', 'Lucas Ferreira', 'Exercícios de alongamento, mobilidade e relaxamento.', 'Todos os dias', '06:30,07:30', 25.00, 15, 'alongamento');
+('Pilates', 'Ana Souza', 'Exercícios de postura, equilíbrio, mobilidade e fortalecimento.', 'Segunda e quinta', '07:00,08:00', 35.00, 12, 'pilates.jpg'),
+('Funcional', 'Rafael Lima', 'Treinamento para desenvolver força, coordenação e resistência.', 'Segunda e quarta', '18:00,19:00', 30.00, 10, 'treino_funcional.jpg'),
+('Spinning', 'Camila Santos', 'Exercícios em bicicletas com música e intensidade variada.', 'Terça e sexta', '19:00,20:00', 30.00, 8, 'spinning.jpg'),
+('Alongamento', 'Lucas Ferreira', 'Exercícios de alongamento, mobilidade e relaxamento.', 'Todos os dias', '06:30,07:30', 25.00, 15, 'alongamento.jpg');
 
 INSERT INTO produtos (nome, preco, icone) VALUES
-('Camisa Dry Fit', 89.90, 'camisa'),
-('Shorts de Treino', 59.90, 'shorts'),
-('Chuteira Campo Sintético', 120.00, 'chuteira'),
-('Chuteira de Futsal', 50.00, 'chuteira'),
-('Tênis de Esteira', 100.00, 'tenis'),
-('Bola de Futebol', 50.00, 'futsal'),
-('Bola de Vôlei', 50.00, 'volei'),
-('Bola de Basquete', 50.00, 'basquete');
+('Camisa Dry Fit', 89.90, 'dryfit.jpg'),
+('Shorts de Treino', 59.90, 'roupatreino.jpg'),
+('Chuteira Campo Sintético', 120.00, 'chuteira.jpg'),
+('Chuteira de Futsal', 50.00, 'chuteirafutsal.jpg'),
+('Tênis de Esteira', 100.00, 'teniscorrer.webp'),
+('Bola de Futebol', 50.00, 'bolafutebol.jpg'),
+('Bola de Vôlei', 50.00, 'bolavoley.jpg'),
+('Bola de Basquete', 50.00, 'bolabasquete.jpg');
 
 INSERT INTO comidas (nome, preco, categoria) VALUES
 ('Churrasco', 50.00, 'Prato principal'),
@@ -220,9 +220,9 @@ INSERT INTO planos (codigo, nome, preco, descricao, beneficios) VALUES
 ('Premium', 'Plano Premium', 79.99, 'Acesso completo à SportPlex.', 'Acesso completo|Todas as atividades|Benefícios exclusivos');
 
 INSERT INTO eventos (nome, data_evento, horario, icone, descricao) VALUES
-('Torneio de Futsal', '2026-09-20', '14:00:00', 'futsal', 'Inscrições abertas todos os dias'),
-('Campeonato de Vôlei', '2026-09-27', '16:00:00', 'volei', 'Inscrições abertas todos os dias'),
-('Jogo Amistoso de Basquete', '2026-09-28', '10:00:00', 'basquete', 'Inscrições abertas todos os dias');
+('Torneio de Futsal', '2026-09-20', '14:00:00', 'torneiofutsal.jpg', 'Inscrições abertas todos os dias'),
+('Campeonato de Vôlei', '2026-09-27', '16:00:00', 'torneiovolei.jpg', 'Inscrições abertas todos os dias'),
+('Jogo Amistoso de Basquete', '2026-09-28', '10:00:00', 'torneiobasquete.jpg', 'Inscrições abertas todos os dias');
 
 INSERT INTO ocupacoes (nome, ocupacao, capacidade, pessoas) VALUES
 ('Musculação', 75, 40, 30),

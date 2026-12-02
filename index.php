@@ -87,7 +87,7 @@ $produtos = buscar_todos($conexao, "SELECT * FROM produtos ORDER BY id");
         <?php foreach ($aulas as $aula): ?>
             <article class="card-aula">
                 <div class="icone-aula ui-icone">
-                    <?= icone_svg($aula["icone"], 26) ?>
+                    <?= foto_item($aula["icone"], $aula["nome"]) ?>
                 </div>
 
                 <div class="info">
@@ -115,7 +115,7 @@ $produtos = buscar_todos($conexao, "SELECT * FROM produtos ORDER BY id");
         <?php foreach ($eventos as $evento): ?>
             <article class="card-evento">
                 <div class="icone-evento ui-icone">
-                    <?= icone_svg($evento["icone"], 34) ?>
+                    <?= foto_item($evento["icone"], $evento["nome"]) ?>
                 </div>
 
                 <div class="info">
@@ -151,7 +151,7 @@ $produtos = buscar_todos($conexao, "SELECT * FROM produtos ORDER BY id");
         <?php foreach ($produtos as $produto): ?>
             <article class="card-produto">
                 <div class="produto-icone ui-icone">
-                    <?= icone_svg($produto["icone"], 36) ?>
+                    <?= foto_item($produto["icone"], $produto["nome"]) ?>
                 </div>
                 <h3><?= h($produto["nome"]) ?></h3>
                 <p class="preco">R$ <?= moeda($produto["preco"]) ?></p>

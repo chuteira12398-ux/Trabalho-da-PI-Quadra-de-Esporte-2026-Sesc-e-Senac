@@ -36,7 +36,7 @@ $aulas = buscar_todos($conexao, "SELECT * FROM aulas ORDER BY id");
         <?php foreach ($aulas as $aula): ?>
             <article class="card-aula">
                 <div class="ui-icone aula-destaque">
-                    <?= icone_svg($aula["icone"], 52) ?>
+                    <?= foto_item($aula["icone"], $aula["nome"]) ?>
                 </div>
 
                 <div class="conteudo-aula">
